@@ -92,10 +92,10 @@ contains
 
     character(len=:), allocatable :: subject_module, subject_type, test_module, test_type
 
-    subject_module = subject // "_m"
-    subject_type   = subject // "_t"
-    test_module    = subject // "_test_m"
-    test_type      = subject // "_test_t"
+!    subject_module = subject // "_m"
+!    subject_type   = subject // "_t"
+!    test_module    = subject // "_test_m"
+!    test_type      = subject // "_test_t"
 
     file = file_t([ &
        string_t(copyright_and_license) // new_line('') &

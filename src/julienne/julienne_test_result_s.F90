@@ -19,7 +19,7 @@ contains
     end procedure
 
     module procedure construct_from_character
-      test_result%description_ = description
+!      test_result%description_ = description
       if (present(diagnosis)) test_result%diagnosis_ = diagnosis
     end procedure
 

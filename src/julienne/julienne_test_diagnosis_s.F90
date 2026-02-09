@@ -54,44 +54,6 @@ contains
   module procedure aggregate_diagnosis
     character(len=*), parameter :: new_line_indent = new_line('') // "        "
 
-    select rank(diagnoses)
-      rank(0)
-        diagnosis = diagnoses
-      rank(1)
-        diagnosis = aggregate_vector_diagnosis(diagnoses)
-      rank(2)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(3)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(4)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(5)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(6)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(7)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(8)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(9)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(10)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(11)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(12)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(13)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(14)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank(15)
-        diagnosis = aggregate_vector_diagnosis(reshape(diagnoses, shape=[size(diagnoses)]))
-      rank default 
-        associate(diagnoses_rank => string_t(rank(diagnoses)))
-          error stop "aggregate_diagnosis (julienne_test_diagnosis_s): rank " // diagnoses_rank%string() // " unspported"
-        end associate
-    end select
 
   contains
 
@@ -103,16 +65,6 @@ contains
       integer i
       allocate(array(size(diagnoses)))
       do i = 1, size(diagnoses)
-        associate( str => diagnoses(i)%diagnostics_string_ )
-          if (len(str) == 0) then
-            array(i) = str
-          else if (str(1:1) == new_line('')) then
-            ! don't prepend a another newline if the string already begins with one
-            array(i) = str
-          else 
-            array(i) = string_t(new_line_indent // str)
-          end if
-        end associate
       end do
       diagnosis = test_diagnosis_t( &
          test_passed = all(diagnoses%test_passed_) &
@@ -270,15 +222,15 @@ contains
   end procedure
 
   module procedure reverse_alphabetical_string_vs_string
-    test_diagnosis = rhs .isBefore. lhs
+!    test_diagnosis = rhs .isBefore. lhs
   end procedure
 
   module procedure reverse_alphabetical_character_vs_string
-    test_diagnosis = rhs .isBefore. lhs
+!    test_diagnosis = rhs .isBefore. lhs
   end procedure
 
   module procedure reverse_alphabetical_string_vs_character
-    test_diagnosis = rhs .isBefore. lhs
+!    test_diagnosis = rhs .isBefore. lhs
   end procedure
 
   module procedure expect
@@ -360,14 +312,6 @@ contains
   end procedure
 
   module procedure equals_expected_character_vs_string
-
-    if (actual == expected) then
-      test_diagnosis = test_diagnosis_t(test_passed=.true., diagnostics_string="")
-    else
-      test_diagnosis = test_diagnosis_t(test_passed = .false. &
-        ,diagnostics_string = "expected '" // expected // "'; actual value is '" // actual //"'" &
-      )
-    end if
 
   end procedure
 
@@ -679,12 +623,12 @@ contains
 
   module procedure construct_from_string_t
     test_diagnosis%test_passed_ = test_passed
-    test_diagnosis%diagnostics_string_ = diagnostics_string
+!    test_diagnosis%diagnostics_string_ = diagnostics_string
   end procedure
 
   module procedure construct_from_character
     test_diagnosis%test_passed_ = test_passed
-    test_diagnosis%diagnostics_string_ = diagnostics_string
+!    test_diagnosis%diagnostics_string_ = diagnostics_string
   end procedure
 
   module procedure copy_construct_from_string_t
